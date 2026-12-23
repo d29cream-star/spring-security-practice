@@ -13,16 +13,16 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequiredArgsConstructor
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
+
 public class LoginController {
 
 	private final LoginService loginService;
-
-	@PostMapping("/login") // insert 는 아니지만 비밀 번호 숨겨야하니깐
-	public ResponseEntity<LoginMemberDto> login(@Valid @RequestBody LoginMemberDto lmd){
+	
+	@PostMapping("/login")
+	public ResponseEntity<?> login(@Valid @RequestBody LoginMemberDto lmd){
 		loginService.login(lmd);
 		return null;
 	}
-
 }
